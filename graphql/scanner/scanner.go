@@ -30,7 +30,8 @@ type Scanner struct {
 	tokenLength      int
 	tokenStringValue string
 }
-type Mode int
+
+type Mode uint
 
 const (
 	ScanIgnored Mode = 1 << iota
@@ -48,6 +49,7 @@ func New(src []byte, mode Mode) *Scanner {
 func (s *Scanner) Errors() []*Error {
 	return s.errors
 }
+
 func (s *Scanner) errorf(message string, args ...interface{}) {
 	s.errors = append(s.errors, &Error{
 		message: fmt.Sprintf(message, args...),
