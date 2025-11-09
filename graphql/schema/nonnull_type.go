@@ -15,6 +15,11 @@ func (d *NonNullType) IsInputType() bool {
 func (d *NonNullType) IsOutputType() bool {
 	return d.Type.IsOutputType()
 }
+func NonNull(t Type) *NonNullType {
+	return &NonNullType{
+		Type: t,
+	}
+}
 
 func (d *NonNullType) IsSubTypeOf(other Type) bool {
 	return d.IsSameType(other) || d.Type.IsSubTypeOf(other)
